@@ -29,3 +29,31 @@ axes[1].imshow(C, cmap="binary")
 axes[1].set_title("Lettre C")
 
 plt.show()
+
+# Vectorisation des motifs
+x_A = A.flatten()
+x_C = C.flatten()
+
+# Ensemble des entrées
+X = np.array([x_A, x_C])
+
+# Sorties attendues
+Y = np.array([
+    [1, 0],  # Classe A
+    [0, 1]   # Classe C
+])
+
+# Paramètres du réseau
+nb_entrees = 25
+nb_sorties = 2
+theta = 1
+mu = 0.1
+
+# Initialisation aléatoire des poids
+W = np.random.uniform(-0.5, 0.5, (nb_sorties, nb_entrees))
+
+#Vérification
+print("Entrées :", X.shape)
+print("Sorties cibles :", Y.shape)
+print("Poids :", W.shape)
+print(W)
