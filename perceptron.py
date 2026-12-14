@@ -66,6 +66,20 @@ def propagation(x, W):
 s_A = propagation(x_A, W)
 s_C = propagation(x_C, W)
 
-
 print("Sommes pondérées pour A :", s_A)
 print("Sommes pondérées pour C :", s_C)
+
+# Fonction d'activation de Heaviside
+def heaviside(s, theta):
+    return np.where(s >= theta, 1, 0)
+
+# Calcul des sorties
+y_A = heaviside(s_A, theta)
+y_C = heaviside(s_C, theta)
+
+# Vérification des sorties
+print("Sortie obtenue pour A :", y_A)
+print("Sortie attendue pour A :", Y[0])
+
+print("Sortie obtenue pour C :", y_C)
+print("Sortie attendue pour C :", Y[1])
