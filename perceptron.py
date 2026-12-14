@@ -57,3 +57,15 @@ print("Entrées :", X.shape)
 print("Sorties cibles :", Y.shape)
 print("Poids :", W.shape)
 print(W)
+
+# Calcul de la somme pondérée
+def propagation(x, W):
+    return np.dot(W, x)
+
+# Test de la propagation
+s_A = propagation(x_A, W)
+s_C = propagation(x_C, W)
+
+
+print("Sommes pondérées pour A :", s_A)
+print("Sommes pondérées pour C :", s_C)
