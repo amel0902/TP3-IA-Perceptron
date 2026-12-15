@@ -83,3 +83,67 @@ print("Sortie attendue pour A :", Y[0])
 
 print("Sortie obtenue pour C :", y_C)
 print("Sortie attendue pour C :", Y[1])
+
+# Calcul de l'erreur
+def calcul_erreur(d, y):
+    return d - y
+
+# Test du calcul de l'erreur
+e_A = calcul_erreur(Y[0], y_A)
+e_C = calcul_erreur(Y[1], y_C)
+
+print("Erreur pour A :", e_A)
+print("Erreur pour C :", e_C)
+
+# Mise à jour des poids
+def mise_a_jour_poids(W, x, e, mu):
+    for j in range(nb_sorties):
+        for i in range(nb_entrees):
+            W[j, i] = W[j, i] + mu * e[j] * x[i]
+    return W
+
+# Apprentissage du perceptron
+nb_epochs = 100
+historique_erreurs = []
+
+for epoch in range(nb_epochs):
+    erreur_totale = 0
+
+    for i in range(len(X)):
+        x = X[i]
+        d = Y[i]
+
+        # Propagation
+        s = propagation(x, W)
+
+        # Activation
+        y = heaviside(s, theta)
+
+        # Calcul de l'erreur
+        e = calcul_erreur(d, y)
+
+        # Correction des poids
+        W = mise_a_jour_poids(W, x, e, mu)
+
+        # Accumulation des erreurs
+        erreur_totale += np.sum(np.abs(e))
+
+    historique_erreurs.append(erreur_totale)
+
+    print("Epoch :", epoch + 1,
+          "| Erreur totale :", erreur_totale)
+
+    if erreur_totale == 0:
+        print("Apprentissage terminé")
+        break
+
+# Test après apprentissage
+print("\nRésultats après apprentissage :")
+
+for i in range(len(X)):
+    s = propagation(X[i], W)
+    y = heaviside(s, theta)
+
+    print("Lettre :", "A" if i == 0 else "C")
+    print("Sortie obtenue :", y)
+    print("Sortie attendue :", Y[i])
